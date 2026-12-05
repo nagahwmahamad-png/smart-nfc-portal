@@ -1,0 +1,487 @@
+/* Split-Screen Layout */
+.auth-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+}
+
+/* Left Academic Panel */
+.auth-brand {
+  position: relative;
+  background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 60%, #0b1120 100%);
+  color: #ffffff;
+  padding: 56px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.brand-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-name {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.brand-sub {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.brand-hero {
+  max-width: 480px;
+}
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--green);
+}
+
+.brand-hero h1 {
+  font-size: 2.6rem;
+  line-height: 1.18;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.brand-hero p {
+  color: #cbd5e1;
+  font-size: 1rem;
+  margin-bottom: 32px;
+}
+
+/* Dual-Scan Mini Feature Cards */
+.ux-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.ux-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.ux-card-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.ux-card-desc {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.brand-footer {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+/* Right Login Form Panel */
+.auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background-color: var(--bg-page);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 38px 34px;
+  box-shadow: var(--shadow-card);
+}
+
+.login-header {
+  margin-bottom: 26px;
+}
+
+.login-header h2 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.login-header p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Feedback Banner */
+.feedback-box {
+  display: none;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 18px;
+  word-break: break-word;
+}
+
+.feedback-box.error {
+  display: block;
+  background-color: var(--red-bg);
+  color: var(--red-text);
+  border: 1px solid #fecaca;
+}
+
+.feedback-box.success {
+  display: block;
+  background-color: var(--green-bg);
+  color: var(--green-text);
+  border: 1px solid #a7f3d0;
+}
+
+/* Form Inputs */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 7px;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--text-main);
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.toggle-pass {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.toggle-pass:hover {
+  color: var(--text-main);
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px;
+}
+
+.role-hint {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 900px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+  .auth-brand {
+    display: none;
+  }
+}
+/* =========================================
+   Login Page Micro-Interactions
+   ========================================= */
+
+@keyframes loginFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+form {
+  animation: loginFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+button[type="submit"],
+.btn {
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+button[type="submit"]:hover:not(:disabled),
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -4px rgba(30, 58, 138, 0.35);
+}
+
+button[type="submit"]:active:not(:disabled),
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+/* =========================================
+   Animated NFC Motion Graphic (Login Hero)
+   ========================================= */
+
+.nfc-motion-stage {
+  margin: 22px 0;
+  width: 100%;
+  max-width: 440px;
+}
+
+.nfc-motion-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
+}
+
+/* Floating card smoothly taps down on reader & lifts back up */
+.nfc-floating-card {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nfcCardTap 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes nfcCardTap {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  42%, 58% {
+    transform: translateY(20px) rotate(0deg);
+  }
+}
+
+/* Glowing laser scanner sweeping across the card */
+.nfc-scan-line {
+  animation: nfcScanSweep 3.6s ease-in-out infinite;
+}
+
+@keyframes nfcScanSweep {
+  0%, 35% {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+  42% {
+    opacity: 1;
+  }
+  58% {
+    transform: translateY(44px);
+    opacity: 1;
+  }
+  65%, 100% {
+    transform: translateY(44px);
+    opacity: 0;
+  }
+}
+
+/* Expanding NFC radar waves */
+.nfc-radar-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: nfcRadarExpand 3.6s ease-out infinite;
+}
+
+.nfc-radar-wave.wave-1 { animation-delay: 1.45s; }
+.nfc-radar-wave.wave-2 { animation-delay: 1.75s; }
+.nfc-radar-wave.wave-3 { animation-delay: 2.05s; }
+
+@keyframes nfcRadarExpand {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  45% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+/* Flowing data packets from reader to cloud portal */
+.nfc-data-stream {
+  animation: nfcStreamFlow 1.4s linear infinite;
+}
+
+@keyframes nfcStreamFlow {
+  from {
+    stroke-dashoffset: 40;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.nfc-data-dot {
+  animation: nfcDotTravel 3.6s ease-in-out infinite;
+}
+
+@keyframes nfcDotTravel {
+  0%, 42% {
+    transform: translateX(0px);
+    opacity: 0;
+  }
+  48% {
+    opacity: 1;
+  }
+  72% {
+    transform: translateX(112px);
+    opacity: 1;
+  }
+  78%, 100% {
+    transform: translateX(112px);
+    opacity: 0;
+  }
+}
+
+/* Verification checkmark lights up right when data arrives */
+.nfc-verify-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nfcVerifyPulse 3.6s ease-out infinite;
+}
+
+@keyframes nfcVerifyPulse {
+  0%, 66% {
+    transform: scale(1);
+    opacity: 0.25;
+  }
+  76% {
+    transform: scale(1.22);
+    opacity: 0.95;
+  }
+  92%, 100% {
+    transform: scale(1);
+    opacity: 0.25;
+  }
+}
+
+.nfc-check-path {
+  stroke-dasharray: 42;
+  stroke-dashoffset: 42;
+  animation: nfcCheckDraw 3.6s ease-in-out infinite;
+}
+
+@keyframes nfcCheckDraw {
+  0%, 64% {
+    stroke-dashoffset: 42;
+    opacity: 0.3;
+  }
+  76%, 92% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 42;
+    opacity: 0.3;
+  }
+}
+/* Ambient glowing aura behind the NFC graphic */
+.nfc-motion-stage {
+  position: relative;
+  z-index: 1;
+}
+
+.nfc-motion-stage::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 25% 50%, rgba(56, 189, 248, 0.28), transparent 55%),
+              radial-gradient(circle at 80% 50%, rgba(16, 185, 129, 0.25), transparent 55%);
+  filter: blur(14px);
+  z-index: -1;
+  animation: nfcAuraShift 5s ease-in-out infinite alternate;
+}
+
+@keyframes nfcAuraShift {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
