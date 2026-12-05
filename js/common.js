@@ -303,6 +303,7 @@ function createCircularRing(percentage, size = 96) {
  * ctx (optional) = { checkIn, checkOut, open } is used only when the server sent no usable status.
  */
 function attState(raw, ctx) {
+  if (ctx && ctx.open && !ctx.checkIn && !ctx.checkOut) return "pending";
   const s = String(raw || "").toLowerCase();
   if (s === "present" || s === "completed" || s === "late" || s === "excused") return "present";
   if (s === "incomplete" || s === "checked_in" || s === "no_checkout") return "incomplete";
