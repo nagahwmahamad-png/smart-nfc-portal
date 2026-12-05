@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instructor Portal | Smart NFC Attendance</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold' font-size='12'%3ENFC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Left Academic Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <div class="sidebar-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M8 10a4 4 0 0 1 0 4" />
+              <path d="M11 8a7 7 0 0 1 0 8" />
+            </svg>
+          </div>
+          <div>
+            <div class="sidebar-title">Smart NFC Portal</div>
+            <div class="sidebar-sub">Instructor Console</div>
+          </div>
+        </div>
+
+        <nav>
+          <ul class="nav-menu">
+            <li><a href="#courses" class="nav-item active">My Assigned Courses</a></li>
+            <li><a href="#myTas" class="nav-item" data-doc-only>My TAs</a></li>
+            <li><a href="#sessionControl" class="nav-item">Start NFC Session</a></li>
+            <li><a href="#sessionsHistory" class="nav-item">Sessions History</a></li>
+            <li><a href="#reportSection" class="nav-item">Session Report</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-mini">
+          <div id="userAvatar" class="avatar-circle">DR</div>
+          <div class="user-meta">
+            <div id="userName" class="user-meta-name">Loading...</div>
+            <div id="userEmail" class="user-meta-email">...</div>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn-logout">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Instructor Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>Instructor Dashboard</h1>
+          <p>Manage live NFC lecture sessions, monitor dual-scan attendance, and export reports.</p>
+        </div>
+        <span id="userRole" class="role-pill">Lecturer &bull; Course-Scoped</span>
+      </header>
+
+      <!-- Section 1: Lecturer's Assigned Courses -->
+      <section id="courses" style="margin-bottom: 32px;">
+        <div class="section-header">
+          <h2>My Assigned Courses</h2>
+          <span id="coursesCountText">Loading courses...</span>
+        </div>
+        <div id="lecturerCoursesGrid" class="courses-grid" style="margin-bottom: 0;"></div>
+      </section>
+
+      <!-- Section: my teaching assistants (doctor only; hidden if the API has no such route yet) -->
+      <!-- Marks scheme (doctor only, own courses only) -->
+      <section id="marksScheme" class="hidden" style="margin-bottom: 32px;">
+        <div class="section-header">
+          <h2>Marks scheme</h2>
+          <select id="msCourse" class="select-input" aria-label="Course"></select>
+        </div>
+        <div class="card">
+          <p class="muted" style="margin-bottom:12px">Marks given automatically for each final attendance state in this course. Pending sessions have no mark. Defaults: absent 0, incomplete 2, present 5.</p>
+          <div class="form-grid ms-grid">
+            <div class="field"><label for="msAbsent"><span class="dot dot-absent"></span>Absent</label><input type="number" step="any" id="msAbsent" value="0" /></div>
+            <div class="field"><label for="msIncomplete"><span class="dot dot-incomplete"></span>Incomplete</label><input type="number" step="any" id="msIncomplete" value="2" /></div>
+            <div class="field"><label for="msPresent"><span class="dot dot-present"></span>Present</label><input type="number" step="any" id="msPresent" value="5" /></div>
+          </div>
+          <div class="actions-row" style="margin-top:14px">
+            <button type="button" class="btn btn-primary btn-sm" id="msSave">Save scheme</button>
+            <button type="button" class="btn btn-outline btn-sm" id="msRevert">Undo edits</button>
+            <button type="button" class="btn btn-outline btn-sm" id="msDelete">Delete custom scheme</button>
+          </div>
+          <div id="msStatus" class="ms-status" role="status"></div>
+        </div>
+      </section>
+
+      <section id="myTas" class="hidden" style="margin-bottom: 32px;">
+        <div class="section-header">
+          <h2>My Teaching Assistants</h2>
+          <span id="myTasCount"></span>
+        </div>
+        <div class="card table-container">
+          <table class="data-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Permissions per course</th></tr></thead>
+            <tbody id="myTasBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Start New NFC Lecture Session -->
+      <section id="sessionControl" style="margin-bottom: 32px;">
+        <div class="section-header">
+          <h2>Start New NFC Lecture Session</h2>
+          <span>Dual-scan Check-in &amp; Check-out Configuration</span>
+        </div>
+
+        <div class="card">
+          <form id="startSessionForm" class="form-grid">
+            <div class="field">
+              <label for="courseSelect">Select Course</label>
+              <select id="courseSelect" required>
+                <option value="">Loading courses...</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="deviceIdInput">NFC Device ID</label>
+              <input type="number" id="deviceIdInput" value="1" min="1" required />
+            </div>
+
+            <div class="field">
+              <label for="lateAfterInput">Late After (Minutes)</label>
+              <input type="number" id="lateAfterInput" value="15" min="1" required />
+            </div>
+
+            <div class="field">
+              <label for="minCheckoutInput">Min Check-Out (Minutes)</label>
+              <input type="number" id="minCheckoutInput" value="2" min="1" required />
+            </div>
+
+            <div>
+              <button type="submit" id="startSessionBtn" class="btn btn-primary" style="width:100%;">
+                Start Session
+              </button>
+            </div>
+          </form>
+
+          <div id="sessionAlert" class="alert-banner"></div>
+        </div>
+      </section>
+
+      <!-- Section 3: Lecture Sessions History -->
+      <section id="sessionsHistory" style="margin-bottom: 32px;">
+        <div class="section-header">
+          <h2>Lecture Sessions History</h2>
+          <button type="button" id="refreshSessionsBtn" class="btn btn-outline btn-sm">
+            Refresh Sessions
+          </button>
+        </div>
+
+        <div class="card table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Session ID</th>
+                <th>Course</th>
+                <th>Started At</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="sessionsBody">
+              <tr>
+                <td colspan="5" style="text-align:center; color:#64748b; padding:24px;">
+                  Loading sessions...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 4: Session Attendance Report (Shown when clicking View Report) -->
+      <section id="reportSection" class="hidden">
+        <div class="section-header">
+          <h2 id="reportTitle">Session Attendance Report</h2>
+          <button type="button" id="reportDownloadCsvBtn" class="btn btn-outline btn-sm">
+            Download CSV Report
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="report-header-grid">
+            <div class="report-summary-left">
+              <div id="reportRingContainer"></div>
+              <div>
+                <h3 id="reportCourseName" style="margin-bottom:4px;">Course Name</h3>
+                <p id="reportMetaText" style="color:#64748b; font-size:0.88rem;"></p>
+              </div>
+            </div>
+            <div class="actions-row">
+              <span id="reportPresentPill" class="badge badge-present">0 Present</span>
+              <span id="reportIncompletePill" class="badge badge-incomplete">0 Incomplete</span>
+              <span id="reportAbsentPill" class="badge badge-absent">0 Absent</span>
+              <span id="reportPendingPill" class="badge badge-pending">0 Pending</span>
+            </div>
+          </div>
+
+          <div id="reportLegendHost"></div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student Code</th>
+                  <th>Student Name</th>
+                  <th>Check-In</th>
+                  <th>Check-Out</th>
+                  <th>Status</th>
+                  <th>Mark</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="reportBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+
+  <script src="js/common.js"></script>
+  <script src="js/doctor.js"></script>
+  <script src="js/marks.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/pro-features.js"></script>
+  <script src="js/responsive.js"></script>
+</body>
+</html>

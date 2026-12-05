@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | Smart NFC Academic Portal</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold' font-size='12'%3ENFC%3C/text%3E%3C/svg%3E">
+  <!-- Google Font: Inter (Modern Academic Typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <main class="auth-layout">
+
+    <!-- Left Academic Branding Side -->
+    <section class="auth-brand">
+      <div class="brand-top">
+        <div class="brand-logo" aria-hidden="true">
+          <!-- Clean NFC Signal SVG Icon -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M8 10a4 4 0 0 1 0 4" />
+            <path d="M11 8a7 7 0 0 1 0 8" />
+            <path d="M15 12h3" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Smart NFC Portal</div>
+          <div class="brand-sub">Faculty of Engineering</div>
+        </div>
+      </div>
+
+      <div class="brand-hero">
+        <div class="pill-badge">
+          <span class="pill-dot"></span>
+          NFC Dual-Scan Attendance System
+        </div>
+        <h1>Academic Attendance,<br />Verified Twice.</h1>
+        <p>
+          Seamless check-in and check-out tracking via student NFC smart cards,
+          providing real-time analytics for students, instructors, and administration.
+        </p>
+<!-- Animated NFC Dual-Scan Motion Graphic -->
+<div class="nfc-motion-stage" aria-hidden="true">
+  <svg viewBox="0 0 420 155" class="nfc-motion-svg" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="nfcTechGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(148, 163, 184, 0.12)" stroke-width="1"/>
+      </pattern>
+      <linearGradient id="nfcCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#3b82f6"/>
+        <stop offset="100%" stop-color="#1d4ed8"/>
+      </linearGradient>
+      <linearGradient id="nfcChipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fde047"/>
+        <stop offset="100%" stop-color="#eab308"/>
+      </linearGradient>
+      <linearGradient id="nfcBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#10b981"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Background Tech Grid -->
+    <rect x="1" y="1" width="418" height="153" rx="14" fill="rgba(15, 23, 42, 0.55)" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1.2"/>
+    <rect x="1" y="1" width="418" height="153" rx="14" fill="url(#nfcTechGrid)"/>
+
+    <!-- 1. NFC Reader Base & Expanding Radar Waves -->
+    <g class="nfc-reader-group">
+      <ellipse cx="95" cy="108" rx="46" ry="13" fill="rgba(30, 58, 138, 0.7)" stroke="#38bdf8" stroke-width="1.5"/>
+      <ellipse cx="95" cy="108" rx="22" ry="6" fill="rgba(56, 189, 248, 0.25)"/>
+      <!-- Radar Waves -->
+      <ellipse class="nfc-radar-wave wave-1" cx="95" cy="108" rx="46" ry="13" fill="none" stroke="#38bdf8" stroke-width="2"/>
+      <ellipse class="nfc-radar-wave wave-2" cx="95" cy="108" rx="46" ry="13" fill="none" stroke="#10b981" stroke-width="1.8"/>
+      <ellipse class="nfc-radar-wave wave-3" cx="95" cy="108" rx="46" ry="13" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+    </g>
+
+    <!-- 2. Floating & Tapping Student NFC Smart Card -->
+    <g class="nfc-floating-card">
+      <rect x="52" y="22" width="86" height="52" rx="8" fill="url(#nfcCardGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+      <!-- Gold NFC Chip -->
+      <rect x="61" y="34" width="14" height="11" rx="2.5" fill="url(#nfcChipGrad)"/>
+      <!-- NFC Signal Arcs on Card -->
+      <path d="M 122 33 A 7 7 0 0 1 122 43" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M 126 30 A 11 11 0 0 1 126 46" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Card Text Skeleton -->
+      <rect x="61" y="54" width="38" height="4" rx="2" fill="rgba(255,255,255,0.85)"/>
+      <rect x="61" y="62" width="24" height="3" rx="1.5" fill="rgba(191,219,254,0.6)"/>
+      <!-- Animated Scan Line -->
+      <rect class="nfc-scan-line" x="54" y="24" width="82" height="2.5" rx="1" fill="#67e8f9"/>
+    </g>
+
+    <!-- 3. Animated Data Stream Line (Reader -> Server) -->
+    <line x1="154" y1="80" x2="266" y2="80" stroke="rgba(148, 163, 184, 0.25)" stroke-width="2" stroke-dasharray="4 4"/>
+    <line class="nfc-data-stream" x1="154" y1="80" x2="266" y2="80" stroke="url(#nfcBeamGrad)" stroke-width="2.5" stroke-dasharray="14 26" stroke-linecap="round"/>
+    <circle class="nfc-data-dot" cx="154" cy="80" r="4" fill="#38bdf8"/>
+
+    <!-- 4. Verification Shield / Portal Sync Node -->
+    <g class="nfc-verify-node">
+      <circle class="nfc-verify-halo" cx="326" cy="80" r="30" fill="rgba(16, 185, 129, 0.12)" stroke="#10b981" stroke-width="1.5"/>
+      <circle cx="326" cy="80" r="24" fill="rgba(15, 23, 42, 0.85)" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1.5"/>
+      <path class="nfc-check-path" d="M 315 80 L 323 88 L 338 72" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Bottom Technical Labels -->
+    <text x="95" y="141" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="600" letter-spacing="1" font-family="sans-serif">1. NFC CARD TAP</text>
+    <text x="326" y="141" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="600" letter-spacing="1" font-family="sans-serif">2. VERIFIED SYNC</text>
+  </svg>
+</div>
+        <div class="ux-cards">
+          <div class="ux-card">
+            <div class="ux-card-title">Dual-Scan Integrity</div>
+            <div class="ux-card-desc">Records both lecture entry and exit timestamps automatically.</div>
+          </div>
+          <div class="ux-card">
+            <div class="ux-card-title">Role-Based Access</div>
+            <div class="ux-card-desc">Dedicated dashboards for Students, Instructors, and Admin.</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="brand-footer">
+        &copy; 2026 Smart Attendance Project &bull; Engineering Department
+      </footer>
+    </section>
+
+    <!-- Right Sign-In Form Side -->
+    <section class="auth-panel">
+      <div class="login-card">
+        <div class="login-header">
+          <h2>Welcome Back</h2>
+          <p>Sign in with your university email to access your portal.</p>
+        </div>
+
+        <!-- Status / Error Message Box -->
+        <div id="feedbackBox" class="feedback-box" role="alert"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">University Email</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="e.g., 20250435@uni.edu"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" id="togglePass" class="toggle-pass">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" id="loginBtn" class="btn btn-primary btn-full">
+            Sign In to Portal
+          </button>
+        </form>
+
+        <p class="role-hint">
+          Your dashboard (Student, Instructor, or Admin) loads automatically based on your account.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JavaScript File -->
+  <script src="js/config.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/pro-features.js"></script>
+</body>
+</html>
