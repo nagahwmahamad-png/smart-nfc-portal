@@ -327,6 +327,7 @@
     if (typeof window.fetch === "function" && !window.fetch.__fxWrapped) {
       const originalFetch = window.fetch.bind(window);
       const wrappedFetch = function (...args) {
+        if (window.__NFC_SILENT_FETCH) return originalFetch(...args);
         activeRequests++;
         startBar();
         return Promise.resolve(originalFetch(...args)).finally(() => {
